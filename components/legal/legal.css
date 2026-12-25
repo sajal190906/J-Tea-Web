@@ -1,0 +1,43 @@
+/* Scoped legal & FAQ disclosure styles following Modern Web Guidance */
+
+.jtea-faq-details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.jtea-faq-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.jtea-faq-details > summary .jtea-faq-chevron {
+  transition: transform 200ms ease;
+}
+
+.jtea-faq-details[open] > summary .jtea-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.jtea-faq-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.jtea-faq-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jtea-faq-details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 240ms;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jtea-faq-details > summary .jtea-faq-chevron {
+    transition: none;
+  }
+}

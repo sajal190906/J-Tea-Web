@@ -1,0 +1,43 @@
+/* Scoped disclosure & accordion styles following Modern Web Guidance */
+
+.jtea-details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.jtea-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.jtea-details > summary .jtea-chevron {
+  transition: transform 200ms ease;
+}
+
+.jtea-details[open] > summary .jtea-chevron {
+  transform: rotate(180deg);
+}
+
+.jtea-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.jtea-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jtea-details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 240ms;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jtea-details > summary .jtea-chevron {
+    transition: none;
+  }
+}
